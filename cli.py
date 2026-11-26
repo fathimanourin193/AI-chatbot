@@ -1,42 +1,59 @@
+"""Terminal entry point.
+
+  python cli.py data/nova_duo_manual.pdf
+  python cli.py data/nova_duo_manual.pdf --retriever tfidf     (default is hybrid)
+"""
+
+import argparse
 import os
 import sys
 
 from google import genai
+from src.config import CHUNK_SIZE, CHUNK_OVERLAP
+from src.qa import DocumentQA, CHUNKERS
+from src.llm import page_label
+def show_sources(sources: list[dict]):
+    if not sources:
+        return
+    cited = [s for s in sources if s["cited"]]
+    shown = cited or sources
+    print("Sources" + (":" if cited else " (retrieved, none cited):"))
+    for s in shown:
+        where = page_label(s["page"], s.get("end_page"))
+        snippet = " ".join(s["text"].split())[:100]
+        print(f"  [{s['n']}] {where}: {snippet}...")
 
-from src.loader import load_document
-from src.chunking import chunk_text
-from src.retriever import Retriever
-from src.pipeline import ask
 
 def main():
+    parser = argparse.ArgumentParser(description="Ask questions about a document.")
+    parser.add_argument("document", help="path to a .pdf or .txt file")
+    parser.add_argument("--retriever", choices=["tfidf", "embeddings", "hybrid"], default="hybrid")
+    parser.add_argument("--chunker", choices=list(CHUNKERS), default="sentence")
+    parser.add_argument("--chunk-size", type=int, default=CHUNK_SIZE)
+    parser.add_argument("--overlap", type=int, default=CHUNK_OVERLAP)
+    args = parser.parse_args()
+
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         print("ERROR: Set your GEMINI_API_KEY environment variable first.")
-        print('  Windows (PowerShell): $env:GEMINI_API_KEY="your_key_here"')
-        print('  Mac/Linux:            export GEMINI_API_KEY="your_key_here"')
+        print("  Windows (PowerShell): $env:GEMINI_API_KEY='your_key_here'")
+        print("  Mac/Linux:            export GEMINI_API_KEY='your_key_here'")
         sys.exit(1)
 
     client = genai.Client(api_key=api_key)
-
-    if len(sys.argv) < 2:
-        print("Usage: python cli.py <path_to_document.txt or .pdf>")
-        sys.exit(1)
-
-    doc_path = sys.argv[1]
-    print(f"Loading document: {doc_path}")
-    text = load_document(doc_path)
-    chunks = chunk_text(text)
-    print(f"Document split into {len(chunks)} chunks.")
-
-    retriever = Retriever(chunks)
+    print(f"Loading document: {args.document}")
+    qa = DocumentQA(args.document, client, args.retriever, args.chunker, args.chunk_size, args.overlap)
+    print(f"Document split into {len(qa.chunks)} chunks (retriever: {args.retriever}).")
     print("\nRAG bot ready. Type your questions (or 'exit' to quit).\n")
 
     while True:
         query = input("You: ").strip()
         if query.lower() in ("exit", "quit"):
             break
-        answer = ask(retriever, query, client)
-        print(f"\nBot: {answer}\n")
+        result = qa.ask(query)
+        print(f"\nBot: {result['answer']}\n")
+        show_sources(result["sources"])
+        print()
 
 
 if __name__ == "__main__":

@@ -31,8 +31,8 @@ import sys
 import time
 from collections import defaultdict
 
-from src.loader import load_document
-from src.chunking import chunk_text, chunk_text_fixed
+from src.loader import load_document, load_pages
+from src.chunking import chunk_text, chunk_text_fixed, chunk_pages
 from src.factory import build_retriever
 from src.llm import build_prompt, generate_answer
 from src.config import TOP_K, CHUNK_SIZE, CHUNK_OVERLAP
@@ -128,6 +128,7 @@ def write_results(out_path, args, doc_path, chunks, results, complete):
             "chunker": args.chunker,
             "chunk_size": args.chunk_size,
             "overlap": args.overlap,
+             "by_page": args.by_page,
             "top_k": TOP_K,
             "n_chunks": len(chunks),
             "complete": complete,
@@ -163,7 +164,10 @@ def run(args):
 
     doc_path = spec["document"]
     chunker = CHUNKERS[args.chunker]
-    chunks = chunker(load_document(doc_path), args.chunk_size, args.overlap)
+    if args.by_page:
+     chunks = [c['text'] for c in chunk_pages(load_pages(doc_path), chunker, args.chunk_size, args.overlap)]
+    else:
+     chunks = chunker(load_document(doc_path), args.chunk_size, args.overlap)
     retriever = build_retriever(args.retriever, chunks)
     print(f"Document: {doc_path} | retriever={args.retriever} chunker={args.chunker} size={args.chunk_size} "
           f"overlap={args.overlap} -> {len(chunks)} chunks | TOP_K={TOP_K} | "
@@ -259,6 +263,7 @@ if __name__ == "__main__":
                         help="fixed = original v1 chunking, sentence = new chunking")
     parser.add_argument("--chunk-size", type=int, default=CHUNK_SIZE, help="characters per chunk")
     parser.add_argument("--overlap", type=int, default=CHUNK_OVERLAP, help="overlap between chunks")
+    parser.add_argument("--by-page", action="store_true", help="chunk each PDF page separately ...")
     parser.add_argument("--retries", type=int, default=3, help="retries per question when the API returns an error")
     parser.add_argument("--retry-wait", type=float, default=20.0, help="base seconds to wait before a retry (grows each time)")
     parser.add_argument("--delay", type=float, default=5.0, help="seconds to wait between API calls")

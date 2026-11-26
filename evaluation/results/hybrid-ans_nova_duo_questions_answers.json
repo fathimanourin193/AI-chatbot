@@ -5,10 +5,11 @@
   "chunker": "sentence",
   "chunk_size": 500,
   "overlap": 50,
+  "by_page": false,
   "top_k": 5,
   "n_chunks": 33,
-  "complete": false,
-  "answer_errors": 1,
+  "complete": true,
+  "answer_errors": 0,
   "summary": {
     "exact": {
       "n": 10,
@@ -29,16 +30,16 @@
       "answers_correct": 5
     },
     "whole_doc": {
-      "n": 1,
+      "n": 2,
       "retrieval_hits": 0,
       "retrieval_total": 0,
-      "answers_correct": 0
+      "answers_correct": 2
     },
     "ALL": {
-      "n": 25,
+      "n": 26,
       "retrieval_hits": 19,
       "retrieval_total": 19,
-      "answers_correct": 24
+      "answers_correct": 26
     }
   },
   "results": [
@@ -258,8 +259,16 @@
       "category": "whole_doc",
       "question": "Summarize this manual.",
       "n_chunks": 5,
-      "answer": "ERROR: DAILY_QUOTA: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to:. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 2h27m16.083503204s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '8836s'}]}}",
-      "answer_correct": false
+      "answer": "Based on the provided excerpts, here is a summary of the Lumio Nova Duo User Manual (Model LN-D1):\n\n* **Overview & Features:** The Lumio Nova Duo is a foldable phone with a large inner display and a smaller outer cover display. The manual covers setup, display usage, battery charging, photography, data security, and troubleshooting. \n* **Specifications:** \n  * **Cameras:** 50 MP main, 12 MP ultrawide, and 10 MP telephoto (3x optical zoom) rear cameras; 10 MP front cameras on both the cover and inner displays.\n  * **Charging & Hardware:** Reverse wireless charging (up to 4.5 W), IPX8 water resistance, USB-C 3.2, Wi-Fi 7, Bluetooth 5.4, and NFC.\n  * **SIM & Software Support:** Supports one nano-SIM and one eSIM. Includes 5 years of operating system updates and 7 years of security updates.\n* **Operating Conditions:** Use the device between 0 and 35 °C, and store it between -20 and 45 °C. \n* **Safety & Security:** \n  * **Emergency SOS:** Pressing the side button 5 times quickly calls emergency services and sends your location (requires signing into a Lumio account).\n  * **Privacy:** App permissions for the camera, microphone, or location can be managed in Settings > Privacy. A green dot displays at the top of the screen when the camera or microphone is active.\n* **Troubleshooting:** If the phone does not turn on, charge it for 15 minutes and hold the side button for 3 seconds. To force restart, hold the side button and volume down button together for 12 seconds until the logo appears.",
+      "answer_correct": true
+    },
+    {
+      "id": "w02",
+      "category": "whole_doc",
+      "question": "What are the main care tips for the phone?",
+      "n_chunks": 5,
+      "answer": "Based on the provided context, the main care tips for the phone are:\n\n* **Folding Care:**\n  * Do not fold the phone with anything between the two halves (such as a pen or card).\n  * Do not leave the phone folded under heavy objects.\n  * Keep the hinge area clean using a soft dry brush.\n\n* **Cleaning:**\n  * Turn off the phone before cleaning, then wipe it with a soft, slightly damp microfiber cloth.\n  * Do not use alcohol, bleach, abrasive cleaners, or compressed air on the hinge.\n\n* **Temperature Requirements:**\n  * Use the phone between 0 and 35 degrees Celsius.\n  * Keep the phone between 0 and 35 degrees Celsius while charging.\n  * Store the phone between minus 20 and 45 degrees Celsius.",
+      "answer_correct": true
     }
   ]
 }

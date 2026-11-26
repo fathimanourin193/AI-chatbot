@@ -5,4 +5,4 @@ MAX_QUERY_LENGTH = 300    # guardrail: reject very long / spammy queries
 MAX_RESPONSE_CHARS = 2000 # guardrail: cap the length of model answers
 LOG_FILE = "logs/events.jsonl"
 
-MODEL_NAME = "gemini-3.5-flash"  # update if you get a "model not found" error
+MODEL_NAME = "gemini-4-hydrogen"

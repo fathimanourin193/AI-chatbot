@@ -23,7 +23,7 @@ for path in sorted(glob.glob("evaluation/results/*.json")):
         data.get("tag", "?"),
         data.get("document", "?").split("/")[-1],
         data.get("retriever", "tfidf"),  
-        f"{data.get('chunker', 'fixed')}/{data.get('chunk_size', 500)}",
+       f"{data.get('chunker', 'fixed')}/{data.get('chunk_size', 500)}/top{data.get('top_k', 3)}" + ("+pages" if data.get("by_page") else ""),
         str(data.get("n_chunks", "?")),
         pct(overall.get("retrieval_hits", 0), overall.get("retrieval_total", 0)),
         pct(para.get("retrieval_hits", 0), para.get("retrieval_total", 0)),
@@ -31,7 +31,7 @@ for path in sorted(glob.glob("evaluation/results/*.json")):
         ("answers" if "answers_correct" in overall else "retrieval") + ("" if data.get("complete", True) else " (partial)"),
     ])
 
-header = ["tag", "document", "retriever","chunker/size", "chunks", "retr. hit", "paraphrase", "answers ok", "run type"]
+header = ["tag", "document", "retriever","chunker/size/k", "chunks", "retr. hit", "paraphrase", "answers ok", "run type"]
 widths = [max(len(str(r[i])) for r in rows + [header]) for i in range(len(header))]
 for r in [header] + rows:
     print("  ".join(str(c).ljust(w) for c, w in zip(r, widths)))

@@ -80,3 +80,65 @@ def chunk_text(text: str, chunk_size=CHUNK_SIZE, overlap=CHUNK_OVERLAP) -> list[
     if current:
         chunks.append(" ".join(current))
     return chunks
+
+def chunk_pages(pages: list[str], chunker=chunk_text, chunk_size=CHUNK_SIZE,
+                overlap=CHUNK_OVERLAP, paged=True) -> list[dict]:
+    """Chunk each page separately, so every chunk remembers its page number
+    and never runs across a page break (which would drag the page header or
+    footer into the middle of a sentence).
+
+    Returns a list like: {'id': 7, 'page': 3, 'text': '...'}
+    For a .txt file (paged=False) the page is None."""
+    chunks = []
+    for page_number, page_text in enumerate(pages, start=1):
+        for text in chunker(page_text, chunk_size, overlap):
+            chunks.append({
+                "id": len(chunks) + 1,
+                "page": page_number if paged else None,
+                "text": text,
+            })
+    return chunks
+
+def chunk_document(pages: list[str], chunker=chunk_text, chunk_size=CHUNK_SIZE,
+                   overlap=CHUNK_OVERLAP, paged=True) -> list[dict]:
+    """Best of both: chunk the WHOLE document (exactly the chunks your exam
+    measured), then work out which page(s) each chunk came from.
+
+    How: both chunkers produce text whose words appear in the same order as in
+    the document, separated by single spaces. So each chunk can be found inside
+    a whitespace-cleaned copy of the full text, and its position tells us the page.
+
+    Returns dicts like {'id': 7, 'page': 3, 'end_page': 4, 'text': '...'}.
+    'end_page' differs from 'page' when a chunk runs across a page break."""
+    # 1. Clean each page the same way, and remember where each page starts
+    page_starts, cleaned = [], []
+    position = 0
+    for page_text in pages:
+        clean = " ".join(page_text.split())
+        page_starts.append(position)
+        cleaned.append(clean)
+        position += len(clean) + (1 if clean else 0)   # +1 for the joining space
+    full = " ".join(c for c in cleaned if c)
+
+    def page_at(offset: int) -> int:
+        number = 1
+        for i, start in enumerate(page_starts, start=1):
+            if cleaned[i - 1] and start <= offset:
+                number = i
+        return number
+
+    # 2. Chunk the whole document and locate every chunk in the cleaned text
+    chunks, search_from = [], 0
+    for text in chunker("\n".join(pages), chunk_size, overlap):
+        clean_chunk = " ".join(text.split())
+        start = full.find(clean_chunk, search_from)
+        if start == -1:                       # should not happen; fall back to searching everywhere
+            start = full.find(clean_chunk)
+        if start == -1 or not paged:
+            page = end_page = None
+        else:
+            page = page_at(start)
+            end_page = page_at(start + len(clean_chunk) - 1)
+            search_from = start + 1           # overlapping chunks start a little later
+        chunks.append({"id": len(chunks) + 1, "page": page, "end_page": end_page, "text": text})
+    return chunks
