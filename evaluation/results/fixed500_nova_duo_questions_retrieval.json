@@ -1,0 +1,213 @@
+{
+  "tag": "fixed500",
+  "document": "data/nova_duo_manual.pdf",
+  "chunker": "fixed",
+  "chunk_size": 500,
+  "overlap": 50,
+  "top_k": 3,
+  "n_chunks": 33,
+  "summary": {
+    "exact": {
+      "n": 10,
+      "retrieval_hits": 10,
+      "retrieval_total": 10
+    },
+    "paraphrase": {
+      "n": 9,
+      "retrieval_hits": 6,
+      "retrieval_total": 9
+    },
+    "unanswerable": {
+      "n": 5,
+      "retrieval_hits": 0,
+      "retrieval_total": 0
+    },
+    "whole_doc": {
+      "n": 2,
+      "retrieval_hits": 0,
+      "retrieval_total": 0
+    },
+    "ALL": {
+      "n": 26,
+      "retrieval_hits": 16,
+      "retrieval_total": 19
+    }
+  },
+  "results": [
+    {
+      "id": "e01",
+      "category": "exact",
+      "question": "How long does it take to charge the battery from 0 to 50 percent with a 45 W charger?",
+      "n_chunks": 3,
+      "retrieval_hit": true
+    },
+    {
+      "id": "e02",
+      "category": "exact",
+      "question": "What is the minimum number of digits for the PIN?",
+      "n_chunks": 2,
+      "retrieval_hit": true
+    },
+    {
+      "id": "e03",
+      "category": "exact",
+      "question": "What is the battery capacity?",
+      "n_chunks": 3,
+      "retrieval_hit": true
+    },
+    {
+      "id": "e04",
+      "category": "exact",
+      "question": "How long can the phone stay in water?",
+      "n_chunks": 3,
+      "retrieval_hit": true
+    },
+    {
+      "id": "e05",
+      "category": "exact",
+      "question": "How many devices can connect to the mobile hotspot?",
+      "n_chunks": 3,
+      "retrieval_hit": true
+    },
+    {
+      "id": "e06",
+      "category": "exact",
+      "question": "How many years of security updates does the phone get?",
+      "n_chunks": 3,
+      "retrieval_hit": true
+    },
+    {
+      "id": "e07",
+      "category": "exact",
+      "question": "How do I force restart the phone?",
+      "n_chunks": 3,
+      "retrieval_hit": true
+    },
+    {
+      "id": "e08",
+      "category": "exact",
+      "question": "How long is the warranty?",
+      "n_chunks": 3,
+      "retrieval_hit": true
+    },
+    {
+      "id": "e09",
+      "category": "exact",
+      "question": "At what hinge angle does Flex mode start?",
+      "n_chunks": 3,
+      "retrieval_hit": true
+    },
+    {
+      "id": "e10",
+      "category": "exact",
+      "question": "What video resolutions can the phone record?",
+      "n_chunks": 3,
+      "retrieval_hit": true
+    },
+    {
+      "id": "p01",
+      "category": "paraphrase",
+      "question": "Is it okay to take it swimming in the sea?",
+      "n_chunks": 0,
+      "retrieval_hit": false
+    },
+    {
+      "id": "p02",
+      "category": "paraphrase",
+      "question": "What should I do if my phone is completely dead?",
+      "n_chunks": 3,
+      "retrieval_hit": true
+    },
+    {
+      "id": "p03",
+      "category": "paraphrase",
+      "question": "How can I stop the battery from always charging to full?",
+      "n_chunks": 3,
+      "retrieval_hit": true
+    },
+    {
+      "id": "p04",
+      "category": "paraphrase",
+      "question": "Which camera gives the sharpest selfies?",
+      "n_chunks": 3,
+      "retrieval_hit": true
+    },
+    {
+      "id": "p05",
+      "category": "paraphrase",
+      "question": "Can I use two phone numbers on this phone?",
+      "n_chunks": 3,
+      "retrieval_hit": true
+    },
+    {
+      "id": "p06",
+      "category": "paraphrase",
+      "question": "What is the fastest way to open the camera when the phone is locked?",
+      "n_chunks": 3,
+      "retrieval_hit": true
+    },
+    {
+      "id": "p07",
+      "category": "paraphrase",
+      "question": "How do I get help quickly in an emergency?",
+      "n_chunks": 3,
+      "retrieval_hit": true
+    },
+    {
+      "id": "p08",
+      "category": "paraphrase",
+      "question": "When does the phone start saving power by itself?",
+      "n_chunks": 3,
+      "retrieval_hit": false
+    },
+    {
+      "id": "p09",
+      "category": "paraphrase",
+      "question": "What can I use to write on the inner screen without damaging it?",
+      "n_chunks": 3,
+      "retrieval_hit": false
+    },
+    {
+      "id": "u01",
+      "category": "unanswerable",
+      "question": "How much does the Nova Duo cost?",
+      "n_chunks": 3
+    },
+    {
+      "id": "u02",
+      "category": "unanswerable",
+      "question": "Which processor does the phone use?",
+      "n_chunks": 3
+    },
+    {
+      "id": "u03",
+      "category": "unanswerable",
+      "question": "What colors does the phone come in?",
+      "n_chunks": 3
+    },
+    {
+      "id": "u04",
+      "category": "unanswerable",
+      "question": "Is it compatible with a smartwatch from another brand?",
+      "n_chunks": 0
+    },
+    {
+      "id": "u05",
+      "category": "unanswerable",
+      "question": "When was the Nova Duo released?",
+      "n_chunks": 3
+    },
+    {
+      "id": "w01",
+      "category": "whole_doc",
+      "question": "Summarize this manual.",
+      "n_chunks": 3
+    },
+    {
+      "id": "w02",
+      "category": "whole_doc",
+      "question": "What are the main care tips for the phone?",
+      "n_chunks": 3
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "tag": "hybrid-ans",
+  "document": "data/nova_duo_manual.pdf",
+  "retriever": "hybrid",
+  "chunker": "sentence",
+  "chunk_size": 500,
+  "overlap": 50,
+  "top_k": 5,
+  "n_chunks": 33,
+  "complete": false,
+  "answer_errors": 1,
+  "summary": {
+    "exact": {
+      "n": 10,
+      "retrieval_hits": 10,
+      "retrieval_total": 10,
+      "answers_correct": 10
+    },
+    "paraphrase": {
+      "n": 9,
+      "retrieval_hits": 9,
+      "retrieval_total": 9,
+      "answers_correct": 9
+    },
+    "unanswerable": {
+      "n": 5,
+      "retrieval_hits": 0,
+      "retrieval_total": 0,
+      "answers_correct": 5
+    },
+    "whole_doc": {
+      "n": 1,
+      "retrieval_hits": 0,
+      "retrieval_total": 0,
+      "answers_correct": 0
+    },
+    "ALL": {
+      "n": 25,
+      "retrieval_hits": 19,
+      "retrieval_total": 19,
+      "answers_correct": 24
+    }
+  },
+  "results": [
+    {
+      "id": "e01",
+      "category": "exact",
+      "question": "How long does it take to charge the battery from 0 to 50 percent with a 45 W charger?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "With a 45 W charger, it takes about 25 minutes to charge the battery from 0 to 50 percent.",
+      "answer_correct": true
+    },
+    {
+      "id": "e02",
+      "category": "exact",
+      "question": "What is the minimum number of digits for the PIN?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "Based on the provided context, the PIN must have at least 6 digits.",
+      "answer_correct": true
+    },
+    {
+      "id": "e03",
+      "category": "exact",
+      "question": "What is the battery capacity?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "Based on the provided document, the battery capacity is 4,800 mAh.",
+      "answer_correct": true
+    },
+    {
+      "id": "e04",
+      "category": "exact",
+      "question": "How long can the phone stay in water?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "Based on the provided document, the phone can survive in up to 1.5 meters of fresh water for up to 30 minutes.",
+      "answer_correct": true
+    },
+    {
+      "id": "e05",
+      "category": "exact",
+      "question": "How many devices can connect to the mobile hotspot?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "Up to 10 devices can connect to the mobile hotspot.",
+      "answer_correct": true
+    },
+    {
+      "id": "e06",
+      "category": "exact",
+      "question": "How many years of security updates does the phone get?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "Based on the provided document, the phone receives 7 years of security updates.",
+      "answer_correct": true
+    },
+    {
+      "id": "e07",
+      "category": "exact",
+      "question": "How do I force restart the phone?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "To force restart the phone, hold the side button and the volume down button together for 12 seconds until the logo appears.",
+      "answer_correct": true
+    },
+    {
+      "id": "e08",
+      "category": "exact",
+      "question": "How long is the warranty?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "The limited warranty is 24 months from the date of purchase.",
+      "answer_correct": true
+    },
+    {
+      "id": "e09",
+      "category": "exact",
+      "question": "At what hinge angle does Flex mode start?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "Flex mode starts when the hinge is held at an angle between 75 and 115 degrees.",
+      "answer_correct": true
+    },
+    {
+      "id": "e10",
+      "category": "exact",
+      "question": "What video resolutions can the phone record?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "Based on the provided context, the Nova Duo can record 4K video (at up to 60 frames per second) and 8K video (at 30 frames per second).",
+      "answer_correct": true
+    },
+    {
+      "id": "p01",
+      "category": "paraphrase",
+      "question": "Is it okay to take it swimming in the sea?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "No. According to the document, the phone is not resistant to salt water (as well as soap, chlorinated pool water, or hot water). It can only survive in up to 1.5 meters of fresh water for up to 30 minutes.",
+      "answer_correct": true
+    },
+    {
+      "id": "p02",
+      "category": "paraphrase",
+      "question": "What should I do if my phone is completely dead?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "If your phone will not turn on (the battery may be empty), follow these steps:\n\n1. Connect the phone to a charger and wait for 15 minutes.\n2. Press the side button for 3 seconds.\n3. If it still does not respond, force restart the phone by holding the side button and the volume down button together for 12 seconds until the logo appears.",
+      "answer_correct": true
+    },
+    {
+      "id": "p03",
+      "category": "paraphrase",
+      "question": "How can I stop the battery from always charging to full?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "To stop the battery from always charging to full, turn on Battery protection in Settings. When this feature is on, charging will automatically stop at 80 percent.",
+      "answer_correct": true
+    },
+    {
+      "id": "p04",
+      "category": "paraphrase",
+      "question": "Which camera gives the sharpest selfies?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "Based on the provided context, the main rear camera gives sharper selfies (instead of a front camera).",
+      "answer_correct": true
+    },
+    {
+      "id": "p05",
+      "category": "paraphrase",
+      "question": "Can I use two phone numbers on this phone?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "Yes. You can use two phone numbers at the same time by using one nano-SIM card and one eSIM.",
+      "answer_correct": true
+    },
+    {
+      "id": "p06",
+      "category": "paraphrase",
+      "question": "What is the fastest way to open the camera when the phone is locked?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "Based on the provided context, you can open the camera when the phone is locked by pressing the side button twice quickly.",
+      "answer_correct": true
+    },
+    {
+      "id": "p07",
+      "category": "paraphrase",
+      "question": "How do I get help quickly in an emergency?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "To get help quickly in an emergency, press the side button 5 times quickly. This will call emergency services and send your location to your emergency contacts.",
+      "answer_correct": true
+    },
+    {
+      "id": "p08",
+      "category": "paraphrase",
+      "question": "When does the phone start saving power by itself?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "Battery saver turns on automatically when the battery reaches 15 percent.",
+      "answer_correct": true
+    },
+    {
+      "id": "p09",
+      "category": "paraphrase",
+      "question": "What can I use to write on the inner screen without damaging it?",
+      "n_chunks": 5,
+      "retrieval_hit": true,
+      "answer": "Based on the provided context, you can use the **Nova Pen** (sold separately) for writing and drawing. \n\n(Note: The document specifies not to press on the inner screen with fingernails, regular pens, or other sharp objects).",
+      "answer_correct": true
+    },
+    {
+      "id": "u01",
+      "category": "unanswerable",
+      "question": "How much does the Nova Duo cost?",
+      "n_chunks": 5,
+      "answer": "I don't have enough information in the document to answer that.",
+      "answer_correct": true
+    },
+    {
+      "id": "u02",
+      "category": "unanswerable",
+      "question": "Which processor does the phone use?",
+      "n_chunks": 5,
+      "answer": "I don't have enough information in the document to answer that.",
+      "answer_correct": true
+    },
+    {
+      "id": "u03",
+      "category": "unanswerable",
+      "question": "What colors does the phone come in?",
+      "n_chunks": 5,
+      "answer": "I don't have enough information in the document to answer that.",
+      "answer_correct": true
+    },
+    {
+      "id": "u04",
+      "category": "unanswerable",
+      "question": "Is it compatible with a smartwatch from another brand?",
+      "n_chunks": 5,
+      "answer": "I don't have enough information in the document to answer that.",
+      "answer_correct": true
+    },
+    {
+      "id": "u05",
+      "category": "unanswerable",
+      "question": "When was the Nova Duo released?",
+      "n_chunks": 5,
+      "answer": "I don't have enough information in the document to answer that.",
+      "answer_correct": true
+    },
+    {
+      "id": "w01",
+      "category": "whole_doc",
+      "question": "Summarize this manual.",
+      "n_chunks": 5,
+      "answer": "ERROR: DAILY_QUOTA: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to:. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 2h27m16.083503204s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '8836s'}]}}",
+      "answer_correct": false
+    }
+  ]
+}

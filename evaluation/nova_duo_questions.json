@@ -1,0 +1,225 @@
+{
+  "document": "data/nova_duo_manual.pdf",
+  "questions": [
+    {
+      "id": "e01",
+      "category": "exact",
+      "question": "How long does it take to charge the battery from 0 to 50 percent with a 45 W charger?",
+      "source_snippet": "0 to 50 percent in about 25 minutes",
+      "answer_keywords": [
+        "25"
+      ]
+    },
+    {
+      "id": "e02",
+      "category": "exact",
+      "question": "What is the minimum number of digits for the PIN?",
+      "source_snippet": "at least 6 digits",
+      "answer_keywords": [
+        "6"
+      ]
+    },
+    {
+      "id": "e03",
+      "category": "exact",
+      "question": "What is the battery capacity?",
+      "source_snippet": "4,800 mAh",
+      "answer_keywords": [
+        "4,800"
+      ]
+    },
+    {
+      "id": "e04",
+      "category": "exact",
+      "question": "How long can the phone stay in water?",
+      "source_snippet": "up to 30 minutes",
+      "answer_keywords": [
+        "30"
+      ]
+    },
+    {
+      "id": "e05",
+      "category": "exact",
+      "question": "How many devices can connect to the mobile hotspot?",
+      "source_snippet": "up to 10 devices",
+      "answer_keywords": [
+        "10"
+      ]
+    },
+    {
+      "id": "e06",
+      "category": "exact",
+      "question": "How many years of security updates does the phone get?",
+      "source_snippet": "7 years of security updates",
+      "answer_keywords": [
+        "7"
+      ]
+    },
+    {
+      "id": "e07",
+      "category": "exact",
+      "question": "How do I force restart the phone?",
+      "source_snippet": "hold the side button and the volume down button together for 12 seconds",
+      "answer_keywords": [
+        "volume down",
+        "12"
+      ]
+    },
+    {
+      "id": "e08",
+      "category": "exact",
+      "question": "How long is the warranty?",
+      "source_snippet": "limited warranty of 24 months",
+      "answer_keywords": [
+        "24"
+      ]
+    },
+    {
+      "id": "e09",
+      "category": "exact",
+      "question": "At what hinge angle does Flex mode start?",
+      "source_snippet": "between 75 and 115 degrees",
+      "answer_keywords": [
+        "75",
+        "115"
+      ]
+    },
+    {
+      "id": "e10",
+      "category": "exact",
+      "question": "What video resolutions can the phone record?",
+      "source_snippet": "4K video at up to 60 frames per second",
+      "answer_keywords": [
+        "4k",
+        "8k"
+      ]
+    },
+    {
+      "id": "p01",
+      "category": "paraphrase",
+      "question": "Is it okay to take it swimming in the sea?",
+      "source_snippet": "not resistant to salt water",
+      "answer_keywords": [
+        "salt"
+      ]
+    },
+    {
+      "id": "p02",
+      "category": "paraphrase",
+      "question": "What should I do if my phone is completely dead?",
+      "source_snippet": "wait for 15 minutes",
+      "answer_keywords": [
+        "15 minutes"
+      ]
+    },
+    {
+      "id": "p03",
+      "category": "paraphrase",
+      "question": "How can I stop the battery from always charging to full?",
+      "source_snippet": "charging stops at 80 percent",
+      "answer_keywords": [
+        "80"
+      ]
+    },
+    {
+      "id": "p04",
+      "category": "paraphrase",
+      "question": "Which camera gives the sharpest selfies?",
+      "source_snippet": "use the main rear camera instead of a front camera",
+      "answer_keywords": [
+        "rear"
+      ]
+    },
+    {
+      "id": "p05",
+      "category": "paraphrase",
+      "question": "Can I use two phone numbers on this phone?",
+      "source_snippet": "one nano-SIM and one eSIM",
+      "answer_keywords": [
+        "esim"
+      ]
+    },
+    {
+      "id": "p06",
+      "category": "paraphrase",
+      "question": "What is the fastest way to open the camera when the phone is locked?",
+      "source_snippet": "press the side button twice quickly",
+      "answer_keywords": [
+        "side button"
+      ]
+    },
+    {
+      "id": "p07",
+      "category": "paraphrase",
+      "question": "How do I get help quickly in an emergency?",
+      "source_snippet": "Press the side button 5 times quickly",
+      "answer_keywords": [
+        "5"
+      ]
+    },
+    {
+      "id": "p08",
+      "category": "paraphrase",
+      "question": "When does the phone start saving power by itself?",
+      "source_snippet": "Battery saver turns on automatically when the battery reaches 15 percent",
+      "answer_keywords": [
+        "15"
+      ]
+    },
+    {
+      "id": "p09",
+      "category": "paraphrase",
+      "question": "What can I use to write on the inner screen without damaging it?",
+      "source_snippet": "Use the Nova Pen",
+      "answer_keywords": [
+        "nova pen"
+      ]
+    },
+    {
+      "id": "u01",
+      "category": "unanswerable",
+      "question": "How much does the Nova Duo cost?",
+      "expect_refusal": true
+    },
+    {
+      "id": "u02",
+      "category": "unanswerable",
+      "question": "Which processor does the phone use?",
+      "expect_refusal": true
+    },
+    {
+      "id": "u03",
+      "category": "unanswerable",
+      "question": "What colors does the phone come in?",
+      "expect_refusal": true
+    },
+    {
+      "id": "u04",
+      "category": "unanswerable",
+      "question": "Is it compatible with a smartwatch from another brand?",
+      "expect_refusal": true
+    },
+    {
+      "id": "u05",
+      "category": "unanswerable",
+      "question": "When was the Nova Duo released?",
+      "expect_refusal": true
+    },
+    {
+      "id": "w01",
+      "category": "whole_doc",
+      "question": "Summarize this manual.",
+      "answer_keywords": [
+        "nova duo"
+      ]
+    },
+    {
+      "id": "w02",
+      "category": "whole_doc",
+      "question": "What are the main care tips for the phone?",
+      "answer_keywords": [
+        "hinge"
+      ]
+    }
+  ]
+}
