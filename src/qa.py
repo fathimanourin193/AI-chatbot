@@ -17,9 +17,9 @@ from src.loader import load_pages
 from src.logger import log_event
 
 try:                                   # the file may be named Guardrails.py or guardrails.py
-    from src.Guardrails import validate_query, validate_response
+    from src.Guardrails import validate_query, validate_response,check_grounding
 except ImportError:
-    from src.guardrails import validate_query, validate_response
+    from src.guardrails import validate_query, validate_response,check_grounding
 
 CHUNKERS = {"fixed": chunk_text_fixed, "sentence": chunk_text}
 NO_CONTEXT_ANSWER = "I couldn't find anything relevant in the document for that question."
@@ -76,10 +76,12 @@ class DocumentQA:
         latency_ms = round((time.time() - start) * 1000, 1)
 
         answer = validate_response(raw_answer)
-        log_event(query, answer, blocked=False, chunks_used=len(hits), latency_ms=latency_ms)
+        warnings = check_grounding(answer, [h["text"] for h in hits])     
+        log_event(query, answer, blocked=False, chunks_used=len(hits), latency_ms=latency_ms,
+                  warnings=warnings)
 
         cited = cited_numbers(answer)
         sources = [{"n": n, "page": c["page"], "end_page": c.get("end_page"), "text": c["text"],
             "cited": n in cited}
            for n, c in enumerate(hits, start=1)]
-        return {"answer": answer, "sources": sources, "blocked": False}
+        return {"answer": answer, "sources": sources, "blocked": False,"warnings": warnings}

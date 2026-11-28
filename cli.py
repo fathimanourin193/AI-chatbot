@@ -12,6 +12,7 @@ from google import genai
 from src.config import CHUNK_SIZE, CHUNK_OVERLAP
 from src.qa import DocumentQA, CHUNKERS
 from src.llm import page_label
+
 def show_sources(sources: list[dict]):
     if not sources:
         return
@@ -52,6 +53,8 @@ def main():
             break
         result = qa.ask(query)
         print(f"\nBot: {result['answer']}\n")
+        for warning in result.get("warnings", []):          # Phase 5
+            print(f"Check: {warning}")
         show_sources(result["sources"])
         print()
 
