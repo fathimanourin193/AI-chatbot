@@ -1,0 +1,10 @@
+# Files that must NOT go into the Docker image
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.git/
+logs/
+uploads/
+evaluation/results/
