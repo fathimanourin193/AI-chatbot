@@ -19,6 +19,9 @@ import os
 import requests
 import streamlit as st
 
+st.set_page_config(page_title="DocuQA", page_icon="📄", layout="centered",
+                   initial_sidebar_state="expanded")
+
 # On Streamlit Community Cloud, settings are typed into its "Secrets" box.
 # Copy them into environment variables, where the rest of the code looks for them.
 try:
@@ -31,16 +34,12 @@ except Exception:                     # no secrets file (normal on your own comp
 API_URL = os.environ.get("DOCUQA_API_URL", "http://127.0.0.1:8000")
 MODE = os.environ.get("DOCUQA_MODE", "api").strip().lower()
 
-st.set_page_config(page_title="DocuQA", page_icon="📄")
-st.title("DocuQA")
-st.caption("Upload a PDF or text document and ask questions about it. Answers cite their sources.")
 
-
-def page_label(source):
-    page, end = source.get("page"), source.get("end_page")
-    if not page:
-        return "document"
-    return f"pages {page}-{end}" if end and end != page else f"page {page}"
+EXAMPLE_QUESTIONS = [
+    "What is this document about?",
+    "What are the most important points?",
+    "Are there any warnings or limits I should know about?",
+]
 
 
 def upload_document(name: str, content: bytes):
@@ -78,60 +77,115 @@ def ask_question(document_id: str, question: str) -> dict:
     return response.json()
 
 
+# ---------- showing answers ----------
+def page_label(source):
+    page, end = source.get("page"), source.get("end_page")
+    if not page:
+        return "Document"
+    return f"Pages {page}–{end}" if end and end != page else f"Page {page}"
+
 def show_answer(result):
     if result.get("blocked"):
-        st.error(result["answer"])
+        st.error(result["answer"], icon="🛡️")
         return
     if result.get("error"):
-        st.warning(result["answer"])
+        st.warning(result["answer"], icon="⏳")
         return
     st.markdown(result["answer"])
     for warning in result.get("warnings", []):
-        st.caption(f"Check: {warning}")
-    sources = result.get("sources", [])
-    cited = [s for s in sources if s.get("cited")]
+        st.caption(f"⚠️ Check: {warning}")  
+    cited = [s for s in result.get("sources", []) if s.get("cited")]  
     if cited:
-        with st.expander(f"Sources ({len(cited)})"):
+        label = "1 source" if len(cited) == 1 else f"{len(cited)} sources"  
+        with st.expander(f"📑 {label}"): 
             for s in cited:
-                st.markdown(f"**[{s['n']}] {page_label(s)}**")
-                st.caption(" ".join(s["text"].split()))
+                
+                with st.container(border=True):  
+                    st.markdown(f"**[{s['n']}]** · {page_label(s)}")  
+                    st.caption(" ".join(s["text"].split())) 
 
-
-# ---------- 1. Upload ----------
-uploaded = st.file_uploader("Document", type=["pdf", "txt"])
-if uploaded is not None and st.session_state.get("file_key") != (uploaded.name, uploaded.size):
-    with st.spinner("Reading and indexing the document..."):
-        info, error = upload_document(uploaded.name, uploaded.getvalue())
-    if error:
-        st.error(error)
-        st.stop()
-    st.session_state.file_key = (uploaded.name, uploaded.size)
-    st.session_state.document = info
-    st.session_state.messages = []
-
-document = st.session_state.get("document")
-if not document:
-    st.info("Upload a document to start.")
-    st.stop()
-
-pages = f", {document['pages']} pages" if document.get("pages") else ""
-st.success(f"Ready: {document['name']} ({document['chunks']} chunks{pages})")
-
-# ---------- 2. Chat ----------
-for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
-        if message["role"] == "user":
-            st.markdown(message["content"])
-        else:
-            show_answer(message["content"])
-
-question = st.chat_input("Ask a question about the document")
-if question:
+def answer_question(question: str):
+    """Show the question, get the answer, show it, and keep both in the chat history."""
     st.session_state.messages.append({"role": "user", "content": question})
-    with st.chat_message("user"):
+    with st.chat_message("user", avatar="🧑"):
         st.markdown(question)
-    with st.chat_message("assistant"):
-        with st.spinner("Thinking..."):
-            result = ask_question(document["document_id"], question)
+    with st.chat_message("assistant", avatar="📄"):
+        with st.spinner("Searching the document..."):
+            result = ask_question(st.session_state.document["document_id"], question)
         show_answer(result)
     st.session_state.messages.append({"role": "assistant", "content": result})
+
+
+
+# ---------- sidebar: upload and document info ----------
+
+with st.sidebar:
+    st.title("📄 DocuQA")
+    st.caption("Ask questions about your own documents. Every answer shows where it came from.")
+
+    uploaded = st.file_uploader("Your document", type=["pdf", "txt"],
+                                help="PDF or TXT with selectable text, up to 10 MB.")
+    if uploaded is not None and st.session_state.get("file_key") != (uploaded.name, uploaded.size):
+        with st.spinner("Reading and indexing..."):
+            info, error = upload_document(uploaded.name, uploaded.getvalue())
+        if error:
+            st.error(error)
+        else:
+            st.session_state.file_key = (uploaded.name, uploaded.size)
+            st.session_state.document = info
+            st.session_state.messages = []
+
+    document = st.session_state.get("document")
+    if document:
+        with st.container(border=True):
+            st.markdown(f"**{document['name']}**")
+            pages = f" · {document['pages']} pages" if document.get("pages") else ""
+            st.caption(f"✅ Ready · {document['chunks']} sections{pages}")
+        if st.button("🗑️ Clear chat", use_container_width=True,
+                     disabled=not st.session_state.get("messages")):
+            st.session_state.messages = []
+            st.rerun()
+
+    with st.expander("How it works"):
+        st.markdown(
+            "1. Your document is split into small sections.\n"
+            "2. For each question, the most relevant sections are found using "
+            "keyword search **and** meaning search together.\n"
+            "3. The AI answers **only** from those sections and cites them.\n"
+            "4. If the answer isn't in the document, it says so."
+        )
+    st.caption("Built with Python, Gemini, sentence-transformers, Chroma and Streamlit.")
+
+# ---------- main area ----------
+
+if not document:
+    st.title("Chat with your documents")
+    st.markdown("Upload a **PDF** or **text** file in the sidebar, then ask questions in plain language.")
+    st.stop()
+
+st.session_state.setdefault("messages", [])
+
+for message in st.session_state.messages:
+    if message["role"] == "user":
+        with st.chat_message("user", avatar="🧑"):
+            st.markdown(message["content"])
+    else:
+        with st.chat_message("assistant", avatar="📄"):
+            show_answer(message["content"])
+
+# Example questions, shown only before the first question
+clicked = None
+examples_box = st.empty()
+if not st.session_state.messages:
+    with examples_box.container():
+        st.markdown("#### Ask anything about your document")
+        st.caption("Try one of these, or type your own question below.")
+        for i, example in enumerate(EXAMPLE_QUESTIONS):
+            if st.button(example, key=f"example-{i}", use_container_width=True):
+                clicked = example
+
+typed = st.chat_input("Ask a question about the document")
+question = typed or clicked
+if question:
+    examples_box.empty()              # hide the examples once a question is asked
+    answer_question(question)

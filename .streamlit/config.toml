@@ -1,0 +1,4 @@
+
+[server]
+# Match the 10 MB limit that the bot checks (src/service.py)
+maxUploadSize = 10

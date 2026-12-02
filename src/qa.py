@@ -15,6 +15,7 @@ from src.factory import build_retriever
 from src.llm import build_cited_prompt, generate_answer
 from src.loader import load_pages
 from src.logger import log_event
+from src.small_talk import small_talk_reply
 
 try:                                   # the file may be named Guardrails.py or guardrails.py
     from src.Guardrails import validate_query, validate_response,check_grounding
@@ -47,6 +48,11 @@ class DocumentQA:
             self._by_text.setdefault(chunk["text"], chunk)
 
     def ask(self, query: str) -> dict:
+        reply = small_talk_reply(query)                  # "hi", "thanks", "okay", "bye"...
+        if reply:                                         # answer directly: no search, no Gemini call
+            return {"answer": reply, "sources": [], "blocked": False, "warnings": [],
+                    "small_talk": True}
+
         ok, error_msg = validate_query(query)
         if not ok:
             log_event(query, error_msg, blocked=True)

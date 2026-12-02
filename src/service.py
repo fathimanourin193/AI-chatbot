@@ -16,6 +16,7 @@ from datetime import date
 from google import genai
 
 from src.qa import DocumentQA
+from src.small_talk import small_talk_reply
 
 UPLOAD_DIR = "uploads"
 ALLOWED_TYPES = {".pdf", ".txt"}
@@ -123,7 +124,8 @@ def ask(document_id: str, question: str) -> dict:
     document = documents.get(document_id)
     if document is None:
         raise ServiceError(404, "Unknown document_id. Upload the document first.")
-    if daily_limit_reached():
+     # Small talk is answered without Gemini, so it does not count towards the daily limit
+    if small_talk_reply(question) is None and daily_limit_reached():
         return {"answer": LIMIT_MESSAGE, "sources": [], "blocked": False, "warnings": [], "error": True}
 
     result = document["qa"].ask(question)
