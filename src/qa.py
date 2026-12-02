@@ -35,7 +35,7 @@ def cited_numbers(answer: str) -> set[int]:
 
 
 class DocumentQA:
-    def __init__(self, path: str, client, retriever: str = "hybrid", chunker: str = "sentence",
+    def __init__(self, path: str, client, retriever: str = "hybrid-chroma", chunker: str = "sentence",
                  chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP):
         self.client = client
         pages = load_pages(path)

@@ -28,7 +28,7 @@ def show_sources(sources: list[dict]):
 def main():
     parser = argparse.ArgumentParser(description="Ask questions about a document.")
     parser.add_argument("document", help="path to a .pdf or .txt file")
-    parser.add_argument("--retriever", choices=["tfidf", "embeddings", "hybrid"], default="hybrid")
+    parser.add_argument("--retriever", choices=["tfidf", "embeddings", "hybrid","chroma","hybrid-chroma"], default="hybrid-chroma")
     parser.add_argument("--chunker", choices=list(CHUNKERS), default="sentence")
     parser.add_argument("--chunk-size", type=int, default=CHUNK_SIZE)
     parser.add_argument("--overlap", type=int, default=CHUNK_OVERLAP)

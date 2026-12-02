@@ -21,13 +21,22 @@ RRF_K = 60  # standard constant; a bigger value flattens the difference between 
 
 
 class HybridRetriever:
-    def __init__(self, chunks: list[str]):
+    def __init__(self, chunks: list[str],use_chroma: bool = False):
         self.chunks = chunks
         self.keyword = Retriever(chunks)
-        self.meaning = EmbeddingRetriever(chunks)
+        self.meaning = None
+        if use_chroma:                          # Phase 6b: embeddings saved in Chroma
+            try:
+                from src.chroma_retriever import ChromaRetriever
+                self.meaning = ChromaRetriever(chunks)
+            except (Exception, SystemExit) as e:  # Chroma missing or broken: keep working without it
+                print(f"(Chroma unavailable, using in-memory embeddings instead: {e})")
+        if self.meaning is None:
+            self.meaning = EmbeddingRetriever(chunks)
         self.position = {}                      # chunk text -> its index
         for i, chunk in enumerate(chunks):
             self.position.setdefault(chunk, i)
+        
 
     def retrieve(self, query: str, top_k: int = TOP_K) -> list[str]:
         n = len(self.chunks)

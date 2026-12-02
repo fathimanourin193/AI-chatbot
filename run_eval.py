@@ -38,7 +38,7 @@ from src.llm import build_prompt, generate_answer
 from src.config import TOP_K, CHUNK_SIZE, CHUNK_OVERLAP
 
 CHUNKERS = {"fixed": chunk_text_fixed, "sentence": chunk_text}
-RETRIEVERS = ["tfidf", "embeddings", "hybrid"]
+RETRIEVERS = ["tfidf", "embeddings", "hybrid","chroma", "hybrid-chroma"]
 
 REFUSAL_MARKERS = [
     "don't have enough information",

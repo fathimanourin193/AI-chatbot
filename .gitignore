@@ -6,3 +6,4 @@ logs/
 .DS_Store
 uploads/.\.venv\Scripts\Activate.ps1
 .streamlit/secrets.toml
+chroma_db/
