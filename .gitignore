@@ -5,3 +5,4 @@ __pycache__/
 logs/
 .DS_Store
 uploads/.\.venv\Scripts\Activate.ps1
+.streamlit/secrets.toml
