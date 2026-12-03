@@ -25,7 +25,7 @@ MAX_DOCUMENTS = 20          # keep at most 20 documents in memory; the oldest is
 BUSY_MESSAGE = "The AI service is busy right now. Please try again in a minute."
 FAILED_MESSAGE = "Sorry, the answer could not be generated. Please try again."
 LIMIT_MESSAGE = "This demo has reached its question limit for today. Please try again tomorrow."
-
+QUOTA_MESSAGE = "The AI service's daily limit has been reached. Please try again tomorrow."
 
 class ServiceError(Exception):
     """An error to show the user, with an HTTP-style status code (400, 404, 500)."""
@@ -133,9 +133,15 @@ def ask(document_id: str, question: str) -> dict:
     # qa.py returns the raw error text when Gemini fails; show users a short message instead
     # (the full error is already saved in logs/events.jsonl)
     if result["answer"].startswith("The model call failed"):
-        busy = "503" in result["answer"] or "429" in result["answer"]
-        return {"answer": BUSY_MESSAGE if busy else FAILED_MESSAGE, "sources": [],
-                "blocked": False, "warnings": [], "error": True}
+        error = result["answer"]
+        print(f"({error[:300]})")                         # show the real error in the server log
+        if "429" in error and "PerDay" in error:          # Gemini's free daily quota is used up
+            message = QUOTA_MESSAGE
+        elif "503" in error or "429" in error:            # overloaded, or too many requests this minute
+            message = BUSY_MESSAGE
+        else:
+            message = FAILED_MESSAGE
+        return {"answer": message, "sources": [], "blocked": False, "warnings": [], "error": True}
 
     result["error"] = False
     result.setdefault("warnings", [])

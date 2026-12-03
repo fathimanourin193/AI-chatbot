@@ -150,8 +150,8 @@ with st.sidebar:
         st.markdown(
             "1. Your document is split into small sections.\n"
             "2. For each question, the most relevant sections are found using "
-            "keyword search **and** meaning search together.\n"
-            "3. The AI answers **only** from those sections and cites them.\n"
+            "keyword search and meaning search together.\n"
+            "3. The AI answers only from those sections and cites them.\n"
             "4. If the answer isn't in the document, it says so."
         )
     st.caption("Built with Python, Gemini, sentence-transformers, Chroma and Streamlit.")
@@ -189,3 +189,5 @@ question = typed or clicked
 if question:
     examples_box.empty()              # hide the examples once a question is asked
     answer_question(question)
+    st.rerun()                        # redraw, so the sidebar sees the new message (e.g. enables "Clear chat")
+
