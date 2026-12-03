@@ -104,6 +104,20 @@ def show_answer(result):
                     st.markdown(f"**[{s['n']}]** · {page_label(s)}")  
                     st.caption(" ".join(s["text"].split())) 
 
+def reupload_and_ask(question: str) -> dict:
+    """The server forgets uploaded documents when the app restarts (for example after an
+    update). If the file is still in the upload box, read it again quietly and answer the
+    question, so the user never has to upload it again."""
+    if uploaded is None:
+        return {"answer": "The app was restarted. Please upload your document again.", "error": True}
+    with st.spinner("Searching the document..."):    # same spinner as a normal question: no extra message
+        info, error = upload_document(uploaded.name, uploaded.getvalue())
+        if error:
+            return {"answer": error, "error": True}
+        st.session_state.document = info
+        return ask_question(info["document_id"], question)
+
+
 def answer_question(question: str):
     """Show the question, get the answer, show it, and keep both in the chat history."""
     st.session_state.messages.append({"role": "user", "content": question})
@@ -112,6 +126,8 @@ def answer_question(question: str):
     with st.chat_message("assistant", avatar="📄"):
         with st.spinner("Searching the document..."):
             result = ask_question(st.session_state.document["document_id"], question)
+        if result.get("error") and "Unknown document_id" in result.get("answer", ""):
+            result = reupload_and_ask(question)          # the app restarted and forgot the document
         show_answer(result)
     st.session_state.messages.append({"role": "assistant", "content": result})
 

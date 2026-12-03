@@ -4,7 +4,7 @@ Upload a PDF or text document and ask questions about it in plain language. Docu
 
 **Live demo:** https://docu-ai-chatbot.streamlit.app/
 
-![DocuQA screenshot](docs/screenshot.png)
+![DocuQA screenshot](docs/Screenshot 2026-12-03 213342.png)
 
 ## Features
 
