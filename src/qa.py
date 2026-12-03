@@ -73,7 +73,7 @@ class DocumentQA:
                 error = str(e)                                                # NEW
                 busy = "503" in error or ("429" in error and "PerDay" not in error)   # NEW
                 if busy and attempt < len(RETRY_WAITS):                       # NEW
-                    print(f"(Gemini is busy, retrying in {RETRY_WAITS[attempt]}s...)")   # NEW
+                    print(f"(Gemini is busy, retrying in {RETRY_WAITS[attempt]}s...)",flush=True)   # NEW
                     time.sleep(RETRY_WAITS[attempt])                          # NEW
                     continue                                                  # NEW
                 message = f"The model call failed: {error}"  

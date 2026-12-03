@@ -134,7 +134,7 @@ def ask(document_id: str, question: str) -> dict:
     # (the full error is already saved in logs/events.jsonl)
     if result["answer"].startswith("The model call failed"):
         error = result["answer"]
-        print(f"({error[:300]})")                         # show the real error in the server log
+        print(f"({error[:300]})",flush=True)                         # show the real error in the server log
         if "429" in error and "PerDay" in error:          # Gemini's free daily quota is used up
             message = QUOTA_MESSAGE
         elif "503" in error or "429" in error:            # overloaded, or too many requests this minute
