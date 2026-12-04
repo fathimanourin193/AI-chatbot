@@ -18,6 +18,7 @@ import os
 import uuid
 import requests
 import streamlit as st
+from src import service
 
 st.set_page_config(page_title="DocuQA", page_icon="📄", layout="centered",
                    initial_sidebar_state="expanded")
@@ -155,8 +156,9 @@ with st.sidebar:
     st.title("📄 DocuQA")
     st.caption("Ask questions about your own documents. Every answer shows where it came from.")
 
-    uploaded = st.file_uploader("Your document", type=["pdf", "txt"],
-                                help="PDF or TXT with selectable text, up to 10 MB.")
+    uploaded = st.file_uploader("Your document", type=["pdf", "txt"], key=f"upload-{server_start_id()}",
+            help="PDF or TXT with selectable text, up to 10 MB.")
+        
     if uploaded is not None and st.session_state.get("file_key") != (uploaded.name, uploaded.size):
         with st.spinner("Reading and indexing..."):
             info, error = upload_document(uploaded.name, uploaded.getvalue())
@@ -176,7 +178,7 @@ with st.sidebar:
             st.session_state.messages = []
         else:
             del st.query_params["doc"]  
-            
+
     document = st.session_state.get("document")
     if document:
         with st.container(border=True):

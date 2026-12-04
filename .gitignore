@@ -7,3 +7,4 @@ logs/
 uploads/.\.venv\Scripts\Activate.ps1
 .streamlit/secrets.toml
 chroma_db/
+summary_cache/
