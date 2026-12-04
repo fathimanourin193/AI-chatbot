@@ -15,7 +15,7 @@ Two ways to run it, chosen with the DOCUQA_MODE setting:
 """
 
 import os
-
+import uuid
 import requests
 import streamlit as st
 
@@ -76,6 +76,22 @@ def ask_question(document_id: str, question: str) -> dict:
         return {"answer": response.json().get("detail", "Request failed."), "error": True}
     return response.json()
 
+def restore_document(document_id: str):
+    """Rebuild a document the app forgot when it restarted (local mode only)."""
+    if MODE != "local":
+        return None
+    from src import service
+    try:
+        return service.restore_document(document_id)
+    except Exception:
+        return None
+
+
+@st.cache_resource
+def server_start_id() -> str:
+    """A new id each time the app (re)starts. Used to reset the upload box after a restart,
+    so it never shows a file the server no longer has."""
+    return uuid.uuid4().hex[:8]
 
 # ---------- showing answers ----------
 def page_label(source):
@@ -150,7 +166,17 @@ with st.sidebar:
             st.session_state.file_key = (uploaded.name, uploaded.size)
             st.session_state.document = info
             st.session_state.messages = []
-
+            st.query_params["doc"] = info["document_id"]   # remember it in the page address
+    # The app restarted (or the page was refreshed): bring the document back by itself
+    if not st.session_state.get("document") and st.query_params.get("doc"):
+        with st.spinner("Loading your document..."):
+            restored = restore_document(st.query_params["doc"])
+        if restored:
+            st.session_state.document = restored
+            st.session_state.messages = []
+        else:
+            del st.query_params["doc"]  
+            
     document = st.session_state.get("document")
     if document:
         with st.container(border=True):

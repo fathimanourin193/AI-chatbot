@@ -9,6 +9,7 @@ Both get exactly the same checks, daily limit and friendly error messages.
 """
 
 import os
+import re
 import uuid
 from collections import OrderedDict
 from datetime import date
@@ -26,6 +27,7 @@ BUSY_MESSAGE = "The AI service is busy right now. Please try again in a minute."
 FAILED_MESSAGE = "Sorry, the answer could not be generated. Please try again."
 LIMIT_MESSAGE = "This demo has reached its question limit for today. Please try again tomorrow."
 QUOTA_MESSAGE = "The AI service's daily limit has been reached. Please try again tomorrow."
+
 
 class ServiceError(Exception):
     """An error to show the user, with an HTTP-style status code (400, 404, 500)."""
@@ -104,14 +106,56 @@ def add_document(filename: str, content: bytes) -> dict:
         os.remove(path)
         raise ServiceError(400, "No text found. Is this a scanned PDF?")
 
-    documents[document_id] = {"name": filename, "qa": qa, "path": path}
-    while len(documents) > MAX_DOCUMENTS:              # forget the oldest document
-        _, old = documents.popitem(last=False)
-        if os.path.exists(old["path"]):
-            os.remove(old["path"])
+    with open(_name_path(document_id), "w", encoding="utf-8") as f:   # remember the original name
+        f.write(filename or "document")
+    _remember(document_id, filename, qa, path)
+    return _info(document_id)
 
-    pages = max((c["end_page"] or c["page"] or 0) for c in qa.chunks) or None
-    return {"document_id": document_id, "name": filename, "chunks": len(qa.chunks), "pages": pages}
+
+def _name_path(document_id: str) -> str:
+    return os.path.join(UPLOAD_DIR, document_id + ".name")
+
+
+def _remember(document_id: str, name: str, qa: DocumentQA, path: str):
+    """Keep a document in memory, forgetting (and deleting) the oldest beyond MAX_DOCUMENTS."""
+    documents[document_id] = {"name": name, "qa": qa, "path": path}
+    while len(documents) > MAX_DOCUMENTS:
+        old_id, old = documents.popitem(last=False)
+        for old_file in (old["path"], _name_path(old_id)):
+            if os.path.exists(old_file):
+                os.remove(old_file)
+
+
+def _info(document_id: str) -> dict:
+    document = documents[document_id]
+    chunks = document["qa"].chunks
+    pages = max((c["end_page"] or c["page"] or 0) for c in chunks) or None
+    return {"document_id": document_id, "name": document["name"], "chunks": len(chunks), "pages": pages}
+
+
+def restore_document(document_id: str):
+    """After the app restarts, its memory is empty but the uploaded file may still be on disk.
+    Rebuild the document from that file. Returns its info, or None if it can't be restored."""
+    if document_id in documents:
+        return _info(document_id)
+    if not re.fullmatch(r"[0-9a-f]{12}", document_id or ""):   # only our own random ids, never other paths
+        return None
+    path = next((os.path.join(UPLOAD_DIR, document_id + ext) for ext in sorted(ALLOWED_TYPES)
+                 if os.path.exists(os.path.join(UPLOAD_DIR, document_id + ext))), None)
+    if path is None:
+        return None
+    name = "document"
+    if os.path.exists(_name_path(document_id)):
+        with open(_name_path(document_id), encoding="utf-8") as f:
+            name = f.read().strip() or name
+    try:
+        qa = DocumentQA(path, get_client())
+    except Exception:
+        return None
+    if not qa.chunks:
+        return None
+    _remember(document_id, name, qa, path)
+    return _info(document_id)
 
 
 def list_documents() -> list:
@@ -124,8 +168,9 @@ def ask(document_id: str, question: str) -> dict:
     document = documents.get(document_id)
     if document is None:
         raise ServiceError(404, "Unknown document_id. Upload the document first.")
-     # Small talk is answered without Gemini, so it does not count towards the daily limit
-    if small_talk_reply(question) is None and daily_limit_reached():
+    # Small talk and saved summaries are answered without Gemini, so they don't count either
+    free = small_talk_reply(question) is not None or document["qa"].cached_summary(question) is not None
+    if not free and daily_limit_reached():
         return {"answer": LIMIT_MESSAGE, "sources": [], "blocked": False, "warnings": [], "error": True}
 
     result = document["qa"].ask(question)
@@ -134,7 +179,7 @@ def ask(document_id: str, question: str) -> dict:
     # (the full error is already saved in logs/events.jsonl)
     if result["answer"].startswith("The model call failed"):
         error = result["answer"]
-        print(f"({error[:300]})",flush=True)                         # show the real error in the server log
+        print(f"({error[:300]})", flush=True)                         # show the real error in the server log
         if "429" in error and "PerDay" in error:          # Gemini's free daily quota is used up
             message = QUOTA_MESSAGE
         elif "503" in error or "429" in error:            # overloaded, or too many requests this minute
